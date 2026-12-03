@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahanaz Shaharin Arthi | Journalism & Digital Media Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif), Inter (Clean Sans), Hind Siliguri (Bengali Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            bg: '#FAF9F6',
+                            card: '#FFFFFF',
+                            ink: '#18181B',
+                            muted: '#52525B',
+                            accent: '#991B1B', // Deep Editorial Crimson
+                            accentLight: '#FEF2F2',
+                            gold: '#B45309',
+                            border: '#E4E4E7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Editorial Scrollbar & Utilities */
+        body {
+            background-color: #FAF9F6;
+            color: #18181B;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-bn {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .editorial-rule {
+            border-top: 2px solid #18181B;
+            border-bottom: 1px solid #18181B;
+            height: 6px;
+        }
+        .glass-nav {
+            background: rgba(250, 249, 246, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .work-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .work-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+            border-color: #991B1B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-900 selection:text-white">
+
+    <!-- Top Masthead Bar (Newspaper Style Date & Edition Info) -->
+    <div class="bg-zinc-900 text-zinc-300 text-xs py-2 px-4 border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="uppercase tracking-widest font-semibold text-red-400">Journalism Student Portfolio</span>
+                <span class="hidden sm:inline text-zinc-600">|</span>
+                <span class="hidden sm:inline">Stamford University Bangladesh</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="current-date" class="text-zinc-400"></span>
+                <a href="#contact" class="text-white hover:text-red-400 font-medium transition">Press & Contact &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-zinc-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand / Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-red-800 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-zinc-900 transition">
+                        M
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg tracking-tight text-zinc-900 block leading-none">M. S. Arthi</span>
+                        <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-medium">Digital Journalism</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-zinc-700">
+                    <a href="#profile" class="hover:text-red-800 transition">01. Profile</a>
+                    <a href="#education-skills" class="hover:text-red-800 transition">02. Education & Skills</a>
+                    <a href="#work" class="hover:text-red-800 transition">03. Selected Work</a>
+                    <a href="#approach" class="hover:text-red-800 transition">04. Approach & Tools</a>
+                    <a href="#experience" class="hover:text-red-800 transition">05. Experience</a>
+                    <a href="#contact" class="px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-red-800 transition shadow-sm">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-zinc-700 hover:bg-zinc-200/70 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-zinc-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#profile" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-800 hover:bg-red-50 hover:text-red-800">01. Profile & Objective</a>
+            <a href="#education-skills" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-800 hover:bg-red-50 hover:text-red-800">02. Education, Interests & Skills</a>
+            <a href="#work" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-800 hover:bg-red-50 hover:text-red-800">03. Selected Work & Projects</a>
+            <a href="#approach" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-800 hover:bg-red-50 hover:text-red-800">04. Journalistic Approach & Tools</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-800 hover:bg-red-50 hover:text-red-800">05. Experience & References</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-red-800 text-white text-center mt-2">06. Contact Information</a>
+        </div>
+    </header>
+
+    <!-- Main Hero Section (Editorial Cover Page) -->
+    <section class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Column: Editorial Text & Details -->
+            <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-800 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-red-700 animate-pulse"></span>
+                    Journalism Student Portfolio
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold text-zinc-900 tracking-tight leading-tight mb-4">
+                    MAHANAZ SHAHARIN ARTHI
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-zinc-700 font-medium mb-3">
+                    Journalism and Media Studies &bull; Stamford University Bangladesh &bull; <span class="text-red-800 font-semibold">8th Semester</span>
+                </p>
+                
+                <div class="flex flex-wrap justify-center lg:justify-start items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold tracking-widest uppercase text-zinc-600 mt-5 mb-8">
+                    <span class="px-3 py-1 bg-white border border-zinc-200 rounded-md shadow-xs">Digital Journalism</span>
+                    <span class="text-red-700">&bull;</span>
+                    <span class="px-3 py-1 bg-white border border-zinc-200 rounded-md shadow-xs">News Writing</span>
+                    <span class="text-red-700">&bull;</span>
+                    <span class="px-3 py-1 bg-white border border-zinc-200 rounded-md shadow-xs">Multimedia Content</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mt-6">
+                    <a href="#work" class="px-6 py-3 rounded-xl bg-red-800 text-white font-semibold text-sm hover:bg-red-900 transition shadow-md flex items-center gap-2">
+                        <i class="fa-regular fa-newspaper"></i> Explore Published Work
+                    </a>
+                    <a href="https://www.linkedin.com/in/mahanaz-shaharin-arthi-433ba934a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-white text-zinc-900 border border-zinc-300 font-semibold text-sm hover:border-zinc-900 transition shadow-xs flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-blue-700"></i> LinkedIn Profile
+                    </a>
+                    <a href="#contact" class="px-6 py-3 rounded-xl bg-zinc-900 text-white font-semibold text-sm hover:bg-zinc-800 transition shadow-xs flex items-center gap-2">
+                        <i class="fa-regular fa-envelope"></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Large Editorial Portrait Frame -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                <div class="relative w-full max-w-sm sm:max-w-md">
+                    <!-- Decorative Editorial Backdrop Frame -->
+                    <div class="absolute -inset-3 bg-gradient-to-tr from-red-900/15 via-zinc-900/10 to-amber-700/15 rounded-3xl transform rotate-2"></div>
+                    <div class="relative bg-white p-3 rounded-3xl border border-zinc-200 shadow-xl">
+                        <div class="overflow-hidden rounded-2xl aspect-[3/4] bg-zinc-100">
+                            <img 
+                                src="profile.jpg" 
+                                alt="Mahanaz Shaharin Arthi - Journalism Student Portrait" 
+                                class="w-full h-full object-cover object-top hover:scale-105 transition duration-500"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FAF9F6?text=Upload+profile.jpg+on+GitHub';"
+                            >
+                        </div>
+                        <!-- Editorial Caption Strip -->
+                        <div class="pt-3 pb-1 px-2 flex items-center justify-between text-xs text-zinc-600">
+                            <span class="font-serif font-bold text-zinc-900">Mahanaz Shaharin Arthi</span>
+                            <span class="text-red-800 font-semibold">JMS &bull; SUB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Double Newspaper Divider -->
+        <div class="editorial-rule mt-14"></div>
+
+        <!-- Quick Table of Contents Index (01 - 11) -->
+        <div class="mt-8 bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-list-ul text-red-800"></i> Portfolio Contents Index
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs sm:text-sm font-medium">
+                <a href="#profile" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">01</span> Profile
+                </a>
+                <a href="#objective" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">02</span> Career Objective
+                </a>
+                <a href="#education-skills" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">03</span> Education
+                </a>
+                <a href="#education-skills" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">04</span> Areas of Interest
+                </a>
+                <a href="#core-skills" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">05</span> Core Skills
+                </a>
+                <a href="#work" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">06</span> Selected Work & Projects
+                </a>
+                <a href="#approach" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">07</span> Journalistic Approach
+                </a>
+                <a href="#tools" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">08</span> Tools & Digital Platforms
+                </a>
+                <a href="#experience" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">09</span> Experience & Activities
+                </a>
+                <a href="#references" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">10</span> References
+                </a>
+                <a href="#contact" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-50 text-zinc-700 hover:text-red-800 transition">
+                    <span class="font-serif font-bold text-red-800">11</span> Contact
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. PROFILE & 02. CAREER OBJECTIVE -->
+    <section id="profile" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- 01 Profile -->
+            <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">01</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-zinc-900">Profile</h2>
+                    </div>
+                    <div class="space-y-4 text-zinc-700 leading-relaxed text-base">
+                        <p>
+                            I am <strong class="text-zinc-900">Mahanaz Shaharin Arthi</strong>, a final-semester student of Journalism and Media Studies at <strong class="text-zinc-900">Stamford University Bangladesh</strong>. My interests and experience focus on digital journalism, news writing and multimedia content. I enjoy shaping information into clear, accurate and engaging stories for digital audiences.
+                        </p>
+                        <p>
+                            I aim to develop as a responsible journalist who values accuracy, fairness, curiosity and the public interest. I am particularly interested in the way strong reporting and thoughtful storytelling can make important issues accessible to a wider audience.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-zinc-100 flex flex-wrap gap-4 text-xs text-zinc-500 font-medium">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-red-700"></i> Accuracy & Fairness</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-red-700"></i> Public Interest</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-red-700"></i> Digital Storytelling</span>
+                </div>
+            </div>
+
+            <!-- 02 Career Objective -->
+            <div id="objective" class="lg:col-span-5 bg-zinc-900 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-quote-right text-8xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-700 text-white tracking-wider">02</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Career Objective</h2>
+                    </div>
+                    <p class="text-zinc-300 leading-relaxed text-base relative z-10">
+                        To begin and grow a career in journalism and digital media by contributing research-driven, audience-focused content. I hope to strengthen my reporting, writing, editing and multimedia production skills while upholding core journalistic principles, including accuracy, independence, fairness and accountability.
+                    </p>
+                </div>
+                <div class="mt-8 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+                    <span>Core Pillars:</span>
+                    <span class="text-red-400 font-semibold">Accuracy &bull; Independence &bull; Accountability</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 03. EDUCATION & 04. AREAS OF INTEREST -->
+    <section id="education-skills" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- 03 Education -->
+            <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">03</span>
+                    <h2 class="font-serif text-2xl font-bold text-zinc-900">Education</h2>
+                </div>
+                
+                <div class="relative pl-6 border-l-2 border-red-800 space-y-2">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-red-800 border-4 border-white shadow-xs"></span>
+                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-red-50 text-red-800 border border-red-200">
+                        8th Semester (Final Semester)
+                    </span>
+                    <h3 class="text-xl font-bold text-zinc-900 pt-1">
+                        Stamford University Bangladesh
+                    </h3>
+                    <p class="text-zinc-700 font-medium">
+                        Department of Journalism and Media Studies
+                    </p>
+                    <p class="text-sm text-zinc-500 pt-2">
+                        Focusing on news reporting, digital media production, media ethics, and multimedia storytelling.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 04 Areas of Interest -->
+            <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">04</span>
+                    <h2 class="font-serif text-2xl font-bold text-zinc-900">Areas of Interest</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-globe text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">Digital and online journalism</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-pen-nib text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">News reporting and news writing</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-video text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">Multimedia storytelling and video content</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-book-open text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">Feature writing and human-interest stories</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-bullhorn text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">Current affairs and public-interest journalism</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                        <i class="fa-solid fa-users-viewfinder text-red-800 mt-1"></i>
+                        <span class="text-sm font-medium text-zinc-800">News presentation, headlines and audience engagement</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 05. CORE SKILLS -->
+    <section id="core-skills" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">05</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-zinc-900">Core Skills</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/50 hover:border-red-800/40 transition">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-800 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-newspaper text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-zinc-900 text-lg mb-2">News Writing</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Structuring clear, concise and newsworthy copy.
+                    </p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/50 hover:border-red-800/40 transition">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-800 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-laptop-code text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-zinc-900 text-lg mb-2">Digital Journalism</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Adapting news content for online platforms and digital audiences.
+                    </p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/50 hover:border-red-800/40 transition">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-800 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-clapperboard text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-zinc-900 text-lg mb-2">Multimedia Content</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Developing content ideas and scripts for visual and video formats.
+                    </p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/50 hover:border-red-800/40 transition">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-800 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-heading text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-zinc-900 text-lg mb-2">Headline & Caption Writing</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Presenting the central angle in accurate, engaging language.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. SELECTED WORK & PROJECTS (Primary Showcase) -->
+    <section id="work" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">06</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-800">Published Clips & Scripts</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zinc-900">Selected Work & Projects</h2>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap gap-2" id="work-filters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-zinc-900 text-white transition">
+                    All Works (5)
+                </button>
+                <button data-filter="reporting" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition">
+                    News Reporting (1)
+                </button>
+                <button data-filter="scriptwriting" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition">
+                    News Scriptwriting (1)
+                </button>
+                <button data-filter="multimedia" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition">
+                    Multimedia Content (3)
+                </button>
+            </div>
+        </div>
+
+        <!-- Category 01: News Reporting / News Stories -->
+        <div class="work-section mb-10" data-category="reporting">
+            <div class="bg-zinc-100/80 border border-zinc-200 rounded-xl p-5 mb-5">
+                <div class="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider mb-1">
+                    <span>01 &bull; News Reporting / News Stories</span>
+                </div>
+                <p class="text-sm text-zinc-700">
+                    A selection of reported or written news stories demonstrating news judgment, structure, sourcing and clear presentation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Work Item 1 -->
+                <article class="work-card bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-md bg-red-50 text-red-800 border border-red-200">News Story</span>
+                            <span class="text-zinc-500"><i class="fa-regular fa-calendar mr-1"></i> 30 November 2026</span>
+                            <span class="text-zinc-300">|</span>
+                            <span class="text-zinc-700"><i class="fa-regular fa-newspaper mr-1"></i> Platform: Newspaper (Daily Manab Zamin)</span>
+                        </div>
+                        
+                        <h3 class="font-bn text-2xl sm:text-3xl font-bold text-zinc-900 leading-snug">
+                            সংগীতের তিন যুগে রবি চৌধুরী
+                        </h3>
+                        
+                        <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-600 pt-1">
+                            <span><strong class="text-zinc-900">Role:</strong> Writer</span>
+                            <span>&bull;</span>
+                            <span><strong class="text-zinc-900">Publication or platform:</strong> Newspaper</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-auto shrink-0">
+                        <a href="https://www.mzamin.com/article/65018" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-red-800 transition shadow-xs">
+                            <span>Read Full Article</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Category 02: News Scriptwriting -->
+        <div class="work-section mb-10" data-category="scriptwriting">
+            <div class="bg-zinc-100/80 border border-zinc-200 rounded-xl p-5 mb-5">
+                <div class="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider mb-1">
+                    <span>02 &bull; News Scriptwriting</span>
+                </div>
+                <p class="text-sm text-zinc-700">
+                    Scripts prepared for digital video or news packages, with a clear opening, logical story progression and concise language.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Work Item 2 -->
+                <article class="work-card bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">News Scriptwriting</span>
+                            <span class="text-zinc-500"><i class="fa-regular fa-calendar mr-1"></i> 29 November 2026</span>
+                            <span class="text-zinc-300">|</span>
+                            <span class="text-zinc-700"><i class="fa-solid fa-tv mr-1"></i> Daily Manab Zamin</span>
+                        </div>
+                        
+                        <h3 class="font-bn text-2xl sm:text-3xl font-bold text-zinc-900 leading-snug">
+                            ভ'য়ংকর হয়ে উঠছে স্তন ক্যানসার! বাঁচবেন যেভাবে, দ্রুত পরীক্ষা বাঁচাতে পারে জীবন
+                        </h3>
+                        
+                        <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-600 pt-1">
+                            <span><strong class="text-zinc-900">Role:</strong> Multimedia Content Creator</span>
+                            <span>&bull;</span>
+                            <span><strong class="text-zinc-900">Platform:</strong> Daily Manab Zamin</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-auto shrink-0">
+                        <a href="https://www.facebook.com/reel/2366858197485027" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-800 text-white text-sm font-semibold hover:bg-red-900 transition shadow-xs">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            <span>Watch Video Reel</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Category 03: Multimedia Content -->
+        <div class="work-section" data-category="multimedia">
+            <div class="bg-zinc-100/80 border border-zinc-200 rounded-xl p-5 mb-5">
+                <div class="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider mb-1">
+                    <span>03 &bull; Multimedia Content</span>
+                </div>
+                <p class="text-sm text-zinc-700">
+                    Video stories, explainers, photocards or other multimedia pieces created for digital audiences.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Multimedia Project 1 -->
+                <article class="work-card bg-white border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
+                                <i class="fa-solid fa-video mr-1"></i> Format: Video
+                            </span>
+                            <span class="text-zinc-400">#01</span>
+                        </div>
+                        
+                        <h3 class="font-bn text-xl font-bold text-zinc-900 leading-snug mb-4">
+                            বয়স বাড়ছে, চেহারায় ছাপ পড়তে দেবেন না! মেনে চলুন ১০টি নিয়ম
+                        </h3>
+                        
+                        <p class="text-xs text-zinc-500 mb-4">
+                            Video stories, explainers, photocards or other multimedia pieces created for digital audiences.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-100 space-y-4">
+                        <div class="text-xs text-zinc-700">
+                            <span class="font-semibold text-zinc-900">Role:</span> Research / Script
+                        </div>
+                        <a href="https://www.facebook.com/reel/2009320736418409" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold hover:bg-red-800 transition">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>View Multimedia Piece</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Multimedia Project 2 -->
+                <article class="work-card bg-white border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
+                                <i class="fa-solid fa-video mr-1"></i> Format: Video
+                            </span>
+                            <span class="text-zinc-400">#02</span>
+                        </div>
+                        
+                        <h3 class="font-bn text-xl font-bold text-zinc-900 leading-snug mb-4">
+                            শীতে ত্বক ফাটে কেন? দামি প্রসাধনীই কি সমাধান
+                        </h3>
+                        
+                        <p class="text-xs text-zinc-500 mb-4">
+                            Video stories, explainers, photocards or other multimedia pieces created for digital audiences.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-100 space-y-4">
+                        <div class="text-xs text-zinc-700">
+                            <span class="font-semibold text-zinc-900">Role:</span> Research / Script
+                        </div>
+                        <a href="https://www.facebook.com/reel/1516610390313919" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold hover:bg-red-800 transition">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>View Multimedia Piece</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Multimedia Project 3 -->
+                <article class="work-card bg-white border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
+                                <i class="fa-solid fa-video mr-1"></i> Format: Video
+                            </span>
+                            <span class="text-zinc-400">#03</span>
+                        </div>
+                        
+                        <h3 class="font-bn text-xl font-bold text-zinc-900 leading-snug mb-4">
+                            লিপস্টিকের রঙিন ছোঁয়ায় সৌন্দর্য, নেপথ্যে কতটা স্বাস্থ্যঝুঁকি?
+                        </h3>
+                        
+                        <p class="text-xs text-zinc-500 mb-4">
+                            Video stories, explainers, photocards or other multimedia pieces created for digital audiences.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-100 space-y-4">
+                        <div class="text-xs text-zinc-700">
+                            <span class="font-semibold text-zinc-900">Role:</span> Research / Script
+                        </div>
+                        <a href="https://www.facebook.com/reel/1783296346123838" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold hover:bg-red-800 transition">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>View Multimedia Piece</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07. JOURNALISTIC APPROACH & 08. TOOLS & DIGITAL PLATFORMS -->
+    <section id="approach" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- 07 Journalistic Approach -->
+            <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">07</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-zinc-900">Journalistic Approach</h2>
+                </div>
+                
+                <div class="space-y-4 text-zinc-700 leading-relaxed text-base">
+                    <p class="p-4 rounded-xl bg-red-50/60 border-l-4 border-red-800 text-zinc-800 font-medium">
+                        "I believe journalism should inform the public with accuracy, clarity and context. My approach is to understand the issue before writing, distinguish verified facts from claims or opinion, seek relevant perspectives and use language that is fair and accessible."
+                    </p>
+                    <p>
+                        I recognise the importance of responsible reporting: protecting privacy where appropriate, avoiding sensationalism, correcting errors and treating people with dignity, especially when covering sensitive subjects.
+                    </p>
+                </div>
+
+                <!-- Ethical Badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-zinc-100 text-center">
+                    <div class="p-2.5 rounded-lg bg-zinc-50">
+                        <i class="fa-solid fa-scale-balanced text-red-800 mb-1"></i>
+                        <div class="text-xs font-semibold text-zinc-800">Fact vs. Opinion</div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-zinc-50">
+                        <i class="fa-solid fa-user-shield text-red-800 mb-1"></i>
+                        <div class="text-xs font-semibold text-zinc-800">Privacy Protection</div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-zinc-50">
+                        <i class="fa-solid fa-ban text-red-800 mb-1"></i>
+                        <div class="text-xs font-semibold text-zinc-800">No Sensationalism</div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-zinc-50">
+                        <i class="fa-solid fa-hand-holding-heart text-red-800 mb-1"></i>
+                        <div class="text-xs font-semibold text-zinc-800">Human Dignity</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08 Tools & Digital Platforms -->
+            <div id="tools" class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">08</span>
+                        <h2 class="font-serif text-2xl font-bold text-zinc-900">Tools & Digital Platforms</h2>
+                    </div>
+                    <p class="text-xs text-zinc-500 mb-5">Proficient digital workflow & production platforms:</p>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3.5 p-3 rounded-xl border border-zinc-100 bg-zinc-50/70">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <span class="font-semibold text-sm text-zinc-800">Google Docs</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-3 rounded-xl border border-zinc-100 bg-zinc-50/70">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-palette"></i>
+                            </div>
+                            <span class="font-semibold text-sm text-zinc-800">Canva / CapCut / Graphic design tools</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-3 rounded-xl border border-zinc-100 bg-zinc-50/70">
+                            <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <span class="font-semibold text-sm text-zinc-800">Video editing software</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-3 rounded-xl border border-zinc-100 bg-zinc-50/70">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <span class="font-semibold text-sm text-zinc-800">Content management systems / publishing platforms</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-3 rounded-xl border border-zinc-100 bg-zinc-50/70">
+                            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </div>
+                            <span class="font-semibold text-sm text-zinc-800">Social media platforms</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 09. EXPERIENCE & ACTIVITIES & 10. REFERENCES -->
+    <section id="experience" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- 09 Experience & Activities -->
+            <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">09</span>
+                    <h2 class="font-serif text-2xl font-bold text-zinc-900">Experience & Activities</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-100 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-red-800 text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-pen-to-square text-xs"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-base">Digital Journalism & Content Production</h3>
+                            <p class="text-sm text-zinc-600 mt-1">
+                                Digital journalism, news writing and multimedia content.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-100 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-briefcase text-xs"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-base">Newsroom & Academic Reporting</h3>
+                            <p class="text-sm text-zinc-600 mt-1">
+                                Additional newsroom experience, internships, university projects, reporting assignments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 References -->
+            <div id="references" class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white tracking-wider">10</span>
+                        <h2 class="font-serif text-2xl font-bold text-zinc-900">References</h2>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 relative">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-red-800">Academic Referee</span>
+                                <h3 class="font-serif text-xl font-bold text-zinc-900 mt-1">
+                                    Mosharrof Hossain Mamun
+                                </h3>
+                                <p class="text-sm font-medium text-zinc-700 mt-0.5">
+                                    Designation: Assistant Professor
+                                </p>
+                                <p class="text-xs text-zinc-500 mt-1">
+                                    Department of Journalism and Media Studies, Stamford University Bangladesh
+                                </p>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-700 shrink-0">
+                                <i class="fa-solid fa-user-tie text-lg"></i>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+                            <a href="mailto:mhkhan15@gmail.com" class="text-sm font-semibold text-red-800 hover:underline flex items-center gap-2">
+                                <i class="fa-regular fa-envelope"></i>
+                                mhkhan15@gmail.com
+                            </a>
+                            <button onclick="copyText('mhkhan15@gmail.com', 'Referee email copied to clipboard!')" class="text-xs px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-zinc-700 hover:bg-zinc-100 transition font-medium">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section id="contact" class="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-zinc-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-700 text-white tracking-wider">11</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-400">Get In Touch</span>
+                </div>
+                
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">
+                    Mahanaz Shaharin Arthi
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg mb-8">
+                    Journalism and Media Studies | Stamford University Bangladesh
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Email Card -->
+                    <div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-red-900/50 text-red-400 flex items-center justify-center mb-3">
+                                <i class="fa-regular fa-envelope text-lg"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Email Address</span>
+                            <a href="mailto:mahanazshaharinarthi2@gmail.com" class="block text-sm font-semibold text-white hover:text-red-400 transition break-all mt-1">
+                                mahanazshaharinarthi2@gmail.com
+                            </a>
+                        </div>
+                        <button onclick="copyText('mahanazshaharinarthi2@gmail.com', 'Email address copied!')" class="mt-4 w-full py-2 px-3 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-medium text-zinc-200 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Email
+                        </button>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-900/50 text-emerald-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Phone Number</span>
+                            <a href="tel:01314460807" class="block text-base font-semibold text-white hover:text-emerald-400 transition mt-1">
+                                01314460807
+                            </a>
+                        </div>
+                        <button onclick="copyText('01314460807', 'Phone number copied!')" class="mt-4 w-full py-2 px-3 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-medium text-zinc-200 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Number
+                        </button>
+                    </div>
+
+                    <!-- LinkedIn / Portfolio Card -->
+                    <div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-900/50 text-blue-400 flex items-center justify-center mb-3">
+                                <i class="fa-brands fa-linkedin-in text-lg"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">LinkedIn / Portfolio</span>
+                            <p class="text-sm font-medium text-zinc-200 mt-1">
+                                Connect professionally on LinkedIn
+                            </p>
+                        </div>
+                        <a href="https://www.linkedin.com/in/mahanaz-shaharin-arthi-433ba934a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white transition flex items-center justify-center gap-1.5">
+                            <span>Visit LinkedIn Profile</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 bg-white py-8 px-4 text-center text-xs text-zinc-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="font-medium text-zinc-700">
+                &copy; 2026 Mahanaz Shaharin Arthi. All Rights Reserved.
+            </p>
+            <p>
+                Journalism and Media Studies &bull; Stamford University Bangladesh
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Notification Toast (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 text-white px-4 py-3 rounded-xl shadow-lg border border-zinc-700 text-xs font-medium flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Set Current Date in Masthead
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateEl = document.getElementById('current-date');
+            if (dateEl) {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                dateEl.textContent = new Date().toLocaleDateString('en-US', options);
+            }
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Work Portfolio Category Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const workSections = document.querySelectorAll('.work-section');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update button styles
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-zinc-900', 'text-white');
+                        b.classList.add('bg-white', 'border', 'border-zinc-300', 'text-zinc-700');
+                    });
+                    btn.classList.remove('bg-white', 'border', 'border-zinc-300', 'text-zinc-700');
+                    btn.classList.add('bg-zinc-900', 'text-white');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    workSections.forEach(section => {
+                        if (filter === 'all' || section.getAttribute('data-category') === filter) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Copy to Clipboard Function using document.execCommand('copy')
+        function copyText(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Unable to copy text.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Show Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
